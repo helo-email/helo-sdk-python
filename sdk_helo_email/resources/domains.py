@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 
-from .._utils import build_body, build_params
+from .._utils import build_body, build_params, path_param
 from ..types.domains import (
     DnsRecordResponse,
     DnsRecordsResponse,
@@ -53,7 +53,7 @@ class DomainsResource(BaseResource):
     def retrieve(self, id: str) -> DomainWithDnsResponse:
         """Retrieve a domain"""
 
-        data = self._http.get(f"/domains/{id}")
+        data = self._http.get(f"/domains/{path_param(id)}")
         return DomainWithDnsResponse.model_validate(data)
 
     def update(
@@ -69,24 +69,24 @@ class DomainsResource(BaseResource):
             channel_ids=channel_ids,
             enable_custom_tracking=enable_custom_tracking,
         )
-        data = self._http.patch(f"/domains/{id}", json=body)
+        data = self._http.patch(f"/domains/{path_param(id)}", json=body)
         return DomainResponse.model_validate(data)
 
     def delete(self, id: str) -> None:
         """Delete a domain"""
 
-        self._http.delete(f"/domains/{id}")
+        self._http.delete(f"/domains/{path_param(id)}")
 
     def verify(self, id: str) -> DnsRecordsResponse:
         """Verify a domain"""
 
-        data = self._http.post(f"/domains/{id}/verify")
+        data = self._http.post(f"/domains/{path_param(id)}/verify")
         return DnsRecordsResponse.model_validate(data)
 
     def rotate_key(self, id: str) -> DnsRecordResponse:
         """Rotate a domain key"""
 
-        data = self._http.post(f"/domains/{id}/rotate-key")
+        data = self._http.post(f"/domains/{path_param(id)}/rotate-key")
         return DnsRecordResponse.model_validate(data)
 
 
@@ -130,7 +130,7 @@ class AsyncDomainsResource(AsyncBaseResource):
     async def retrieve(self, id: str) -> DomainWithDnsResponse:
         """Retrieve a domain"""
 
-        data = await self._http.get(f"/domains/{id}")
+        data = await self._http.get(f"/domains/{path_param(id)}")
         return DomainWithDnsResponse.model_validate(data)
 
     async def update(
@@ -146,22 +146,22 @@ class AsyncDomainsResource(AsyncBaseResource):
             channel_ids=channel_ids,
             enable_custom_tracking=enable_custom_tracking,
         )
-        data = await self._http.patch(f"/domains/{id}", json=body)
+        data = await self._http.patch(f"/domains/{path_param(id)}", json=body)
         return DomainResponse.model_validate(data)
 
     async def delete(self, id: str) -> None:
         """Delete a domain"""
 
-        await self._http.delete(f"/domains/{id}")
+        await self._http.delete(f"/domains/{path_param(id)}")
 
     async def verify(self, id: str) -> DnsRecordsResponse:
         """Verify a domain"""
 
-        data = await self._http.post(f"/domains/{id}/verify")
+        data = await self._http.post(f"/domains/{path_param(id)}/verify")
         return DnsRecordsResponse.model_validate(data)
 
     async def rotate_key(self, id: str) -> DnsRecordResponse:
         """Rotate a domain key"""
 
-        data = await self._http.post(f"/domains/{id}/rotate-key")
+        data = await self._http.post(f"/domains/{path_param(id)}/rotate-key")
         return DnsRecordResponse.model_validate(data)

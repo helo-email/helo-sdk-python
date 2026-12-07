@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 
-from .._utils import build_body, build_params, null_body
+from .._utils import build_body, build_params, null_body, path_param
 from ..types.params import WebhookHeaderParam
 from ..types.shared import WebhookEvent
 from ..types.webhooks import PaginationResultOfWebhookResponse, WebhookResponse
@@ -51,7 +51,7 @@ class WebhooksResource(BaseResource):
     def retrieve(self, id: str) -> WebhookResponse:
         """Retrieve a webhook"""
 
-        data = self._http.get(f"/webhooks/{id}")
+        data = self._http.get(f"/webhooks/{path_param(id)}")
         return WebhookResponse.model_validate(data)
 
     def update(
@@ -75,18 +75,18 @@ class WebhooksResource(BaseResource):
             enabled=enabled,
         )
         body.update(null_body(null_fields, "channel_id", "additional_headers"))
-        data = self._http.patch(f"/webhooks/{id}", json=body)
+        data = self._http.patch(f"/webhooks/{path_param(id)}", json=body)
         return WebhookResponse.model_validate(data)
 
     def delete(self, id: str) -> None:
         """Delete a webhook"""
 
-        self._http.delete(f"/webhooks/{id}")
+        self._http.delete(f"/webhooks/{path_param(id)}")
 
     def regenerate_signing_key(self, id: str) -> WebhookResponse:
         """Regenerate webhook signing key"""
 
-        data = self._http.post(f"/webhooks/{id}/regenerate-signing-key")
+        data = self._http.post(f"/webhooks/{path_param(id)}/regenerate-signing-key")
         return WebhookResponse.model_validate(data)
 
 
@@ -132,7 +132,7 @@ class AsyncWebhooksResource(AsyncBaseResource):
     async def retrieve(self, id: str) -> WebhookResponse:
         """Retrieve a webhook"""
 
-        data = await self._http.get(f"/webhooks/{id}")
+        data = await self._http.get(f"/webhooks/{path_param(id)}")
         return WebhookResponse.model_validate(data)
 
     async def update(
@@ -156,16 +156,16 @@ class AsyncWebhooksResource(AsyncBaseResource):
             enabled=enabled,
         )
         body.update(null_body(null_fields, "channel_id", "additional_headers"))
-        data = await self._http.patch(f"/webhooks/{id}", json=body)
+        data = await self._http.patch(f"/webhooks/{path_param(id)}", json=body)
         return WebhookResponse.model_validate(data)
 
     async def delete(self, id: str) -> None:
         """Delete a webhook"""
 
-        await self._http.delete(f"/webhooks/{id}")
+        await self._http.delete(f"/webhooks/{path_param(id)}")
 
     async def regenerate_signing_key(self, id: str) -> WebhookResponse:
         """Regenerate webhook signing key"""
 
-        data = await self._http.post(f"/webhooks/{id}/regenerate-signing-key")
+        data = await self._http.post(f"/webhooks/{path_param(id)}/regenerate-signing-key")
         return WebhookResponse.model_validate(data)

@@ -3,7 +3,7 @@ from __future__ import annotations
 from collections.abc import Sequence
 from typing import Any
 
-from .._utils import build_body, build_params, null_body
+from .._utils import build_body, build_params, null_body, path_param
 from ..types.templates import (
     PaginatedResponseOfTemplateSummaryResponse,
     RenderTemplateResponse,
@@ -81,7 +81,7 @@ class TemplatesResource(BaseResource):
     def retrieve(self, id: str) -> TemplateResponse:
         """Retrieve a template"""
 
-        data = self._http.get(f"/templates/{id}")
+        data = self._http.get(f"/templates/{path_param(id)}")
         return TemplateResponse.model_validate(data)
 
     def update(
@@ -109,13 +109,13 @@ class TemplatesResource(BaseResource):
             version=version,
         )
         body.update(null_body(null_fields, "html", "mjml", "text", "channel_ids"))
-        data = self._http.patch(f"/templates/{id}", json=body)
+        data = self._http.patch(f"/templates/{path_param(id)}", json=body)
         return TemplateResponse.model_validate(data)
 
     def delete(self, id: str) -> None:
         """Delete a template"""
 
-        self._http.delete(f"/templates/{id}")
+        self._http.delete(f"/templates/{path_param(id)}")
 
     def render(
         self, id: str, *, inline_styles: bool | None = None, data: dict[str, Any] | None = None
@@ -126,7 +126,7 @@ class TemplatesResource(BaseResource):
             inline_styles=inline_styles,
             data=data,
         )
-        data = self._http.post(f"/templates/{id}/render", json=body)
+        data = self._http.post(f"/templates/{path_param(id)}/render", json=body)
         return RenderTemplateResponse.model_validate(data)
 
 
@@ -199,7 +199,7 @@ class AsyncTemplatesResource(AsyncBaseResource):
     async def retrieve(self, id: str) -> TemplateResponse:
         """Retrieve a template"""
 
-        data = await self._http.get(f"/templates/{id}")
+        data = await self._http.get(f"/templates/{path_param(id)}")
         return TemplateResponse.model_validate(data)
 
     async def update(
@@ -227,13 +227,13 @@ class AsyncTemplatesResource(AsyncBaseResource):
             version=version,
         )
         body.update(null_body(null_fields, "html", "mjml", "text", "channel_ids"))
-        data = await self._http.patch(f"/templates/{id}", json=body)
+        data = await self._http.patch(f"/templates/{path_param(id)}", json=body)
         return TemplateResponse.model_validate(data)
 
     async def delete(self, id: str) -> None:
         """Delete a template"""
 
-        await self._http.delete(f"/templates/{id}")
+        await self._http.delete(f"/templates/{path_param(id)}")
 
     async def render(
         self, id: str, *, inline_styles: bool | None = None, data: dict[str, Any] | None = None
@@ -244,5 +244,5 @@ class AsyncTemplatesResource(AsyncBaseResource):
             inline_styles=inline_styles,
             data=data,
         )
-        data = await self._http.post(f"/templates/{id}/render", json=body)
+        data = await self._http.post(f"/templates/{path_param(id)}/render", json=body)
         return RenderTemplateResponse.model_validate(data)

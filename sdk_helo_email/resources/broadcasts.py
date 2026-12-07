@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from .._utils import build_params
+from .._utils import build_params, path_param
 from ..types.broadcasts import (
     BroadcastDetailsResponse,
     PaginatedResponseOfBroadcast,
@@ -40,7 +40,7 @@ class BroadcastsResource(BaseResource):
     def retrieve(self, id: str) -> BroadcastDetailsResponse:
         """Retrieve a broadcast"""
 
-        data = self._http.get(f"/broadcasts/{id}")
+        data = self._http.get(f"/broadcasts/{path_param(id)}")
         return BroadcastDetailsResponse.model_validate(data)
 
     def list_failures(
@@ -52,7 +52,7 @@ class BroadcastsResource(BaseResource):
             limit=limit,
             offset=offset,
         )
-        data = self._http.get(f"/broadcasts/{id}/failures", params=params)
+        data = self._http.get(f"/broadcasts/{path_param(id)}/failures", params=params)
         return PaginatedResponseOfBroadcastFailure.model_validate(data)
 
     def list_suppressions(
@@ -64,7 +64,7 @@ class BroadcastsResource(BaseResource):
             limit=limit,
             offset=offset,
         )
-        data = self._http.get(f"/broadcasts/{id}/suppressions", params=params)
+        data = self._http.get(f"/broadcasts/{path_param(id)}/suppressions", params=params)
         return PaginatedResponseOfBroadcastSuppression.model_validate(data)
 
 
@@ -97,7 +97,7 @@ class AsyncBroadcastsResource(AsyncBaseResource):
     async def retrieve(self, id: str) -> BroadcastDetailsResponse:
         """Retrieve a broadcast"""
 
-        data = await self._http.get(f"/broadcasts/{id}")
+        data = await self._http.get(f"/broadcasts/{path_param(id)}")
         return BroadcastDetailsResponse.model_validate(data)
 
     async def list_failures(
@@ -109,7 +109,7 @@ class AsyncBroadcastsResource(AsyncBaseResource):
             limit=limit,
             offset=offset,
         )
-        data = await self._http.get(f"/broadcasts/{id}/failures", params=params)
+        data = await self._http.get(f"/broadcasts/{path_param(id)}/failures", params=params)
         return PaginatedResponseOfBroadcastFailure.model_validate(data)
 
     async def list_suppressions(
@@ -121,5 +121,5 @@ class AsyncBroadcastsResource(AsyncBaseResource):
             limit=limit,
             offset=offset,
         )
-        data = await self._http.get(f"/broadcasts/{id}/suppressions", params=params)
+        data = await self._http.get(f"/broadcasts/{path_param(id)}/suppressions", params=params)
         return PaginatedResponseOfBroadcastSuppression.model_validate(data)

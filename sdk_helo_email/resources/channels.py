@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 
-from .._utils import build_body, build_params
+from .._utils import build_body, build_params, path_param
 from ..types.channels import ChannelDetailsResponse, PaginationResultOfChannelBasicResponse
 from ..types.params import CreateChannelTrackingParam, UpdateChannelTrackingParam
 from ..types.shared import DeliveryType
@@ -51,7 +51,7 @@ class ChannelsResource(BaseResource):
     def retrieve(self, id: str) -> ChannelDetailsResponse:
         """Retrieve a channel"""
 
-        data = self._http.get(f"/channels/{id}")
+        data = self._http.get(f"/channels/{path_param(id)}")
         return ChannelDetailsResponse.model_validate(data)
 
     def update(
@@ -69,13 +69,13 @@ class ChannelsResource(BaseResource):
             delivery_type=delivery_type.value if delivery_type else None,
             tracking=tracking,
         )
-        data = self._http.patch(f"/channels/{id}", json=body)
+        data = self._http.patch(f"/channels/{path_param(id)}", json=body)
         return ChannelDetailsResponse.model_validate(data)
 
     def delete(self, id: str) -> None:
         """Delete a channel"""
 
-        self._http.delete(f"/channels/{id}")
+        self._http.delete(f"/channels/{path_param(id)}")
 
 
 class AsyncChannelsResource(AsyncBaseResource):
@@ -120,7 +120,7 @@ class AsyncChannelsResource(AsyncBaseResource):
     async def retrieve(self, id: str) -> ChannelDetailsResponse:
         """Retrieve a channel"""
 
-        data = await self._http.get(f"/channels/{id}")
+        data = await self._http.get(f"/channels/{path_param(id)}")
         return ChannelDetailsResponse.model_validate(data)
 
     async def update(
@@ -138,10 +138,10 @@ class AsyncChannelsResource(AsyncBaseResource):
             delivery_type=delivery_type.value if delivery_type else None,
             tracking=tracking,
         )
-        data = await self._http.patch(f"/channels/{id}", json=body)
+        data = await self._http.patch(f"/channels/{path_param(id)}", json=body)
         return ChannelDetailsResponse.model_validate(data)
 
     async def delete(self, id: str) -> None:
         """Delete a channel"""
 
-        await self._http.delete(f"/channels/{id}")
+        await self._http.delete(f"/channels/{path_param(id)}")

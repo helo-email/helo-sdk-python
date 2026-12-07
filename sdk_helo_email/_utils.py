@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 from typing import Any
+from urllib.parse import quote
 
 
 def to_camel(s: str) -> str:
@@ -27,6 +28,11 @@ def build_headers(**kwargs: Any) -> dict[str, str] | None:
     """Request headers, dropping None values. Keys are passed through verbatim."""
     headers = {k: v for k, v in kwargs.items() if v is not None}
     return headers or None
+
+
+def path_param(value: Any) -> str:
+    """A path parameter, percent-encoded so it stays one path segment."""
+    return quote(f"{value}", safe="")
 
 
 def null_body(null_fields: Sequence[str] | None, *nullable: str) -> dict[str, None]:

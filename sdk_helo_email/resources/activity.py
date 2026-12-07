@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 
-from .._utils import build_params
+from .._utils import build_params, path_param
 from ..types.activity import (
     MessageDetailsResponse,
     PaginatedEventsResponse,
@@ -80,7 +80,7 @@ class ActivityResource(BaseResource):
     def retrieve_message(self, id: str) -> MessageDetailsResponse:
         """Retrieve message details"""
 
-        data = self._http.get(f"/activity/messages/{id}")
+        data = self._http.get(f"/activity/messages/{path_param(id)}")
         return MessageDetailsResponse.model_validate(data)
 
 
@@ -152,5 +152,5 @@ class AsyncActivityResource(AsyncBaseResource):
     async def retrieve_message(self, id: str) -> MessageDetailsResponse:
         """Retrieve message details"""
 
-        data = await self._http.get(f"/activity/messages/{id}")
+        data = await self._http.get(f"/activity/messages/{path_param(id)}")
         return MessageDetailsResponse.model_validate(data)
