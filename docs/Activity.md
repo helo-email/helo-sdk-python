@@ -38,7 +38,7 @@ client = helo.Helo()  # reads HELO_API_KEY from the environment
 
 paginated_messages = client.activity.list_messages(
     channel_id="550e8400-e29b-41d4-a716-446655440000",
-    after=10,
+    cursor="test-cursor",
 )
 ```
 

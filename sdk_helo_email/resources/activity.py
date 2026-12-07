@@ -18,6 +18,7 @@ class ActivityResource(BaseResource):
         *,
         channel_id: str | None = None,
         message_id: str | None = None,
+        cursor: str | None = None,
         after: int | None = None,
         start_date: str | None = None,
         end_date: str | None = None,
@@ -33,6 +34,7 @@ class ActivityResource(BaseResource):
         params = build_params(
             channel_id=channel_id,
             message_id=message_id,
+            cursor=cursor,
             after=after,
             start_date=start_date,
             end_date=end_date,
@@ -50,6 +52,7 @@ class ActivityResource(BaseResource):
         self,
         *,
         channel_id: str | None = None,
+        cursor: str | None = None,
         after: int | None = None,
         start_date: str | None = None,
         end_date: str | None = None,
@@ -64,6 +67,7 @@ class ActivityResource(BaseResource):
 
         params = build_params(
             channel_id=channel_id,
+            cursor=cursor,
             after=after,
             start_date=start_date,
             end_date=end_date,
@@ -90,6 +94,7 @@ class AsyncActivityResource(AsyncBaseResource):
         *,
         channel_id: str | None = None,
         message_id: str | None = None,
+        cursor: str | None = None,
         after: int | None = None,
         start_date: str | None = None,
         end_date: str | None = None,
@@ -105,6 +110,7 @@ class AsyncActivityResource(AsyncBaseResource):
         params = build_params(
             channel_id=channel_id,
             message_id=message_id,
+            cursor=cursor,
             after=after,
             start_date=start_date,
             end_date=end_date,
@@ -122,6 +128,7 @@ class AsyncActivityResource(AsyncBaseResource):
         self,
         *,
         channel_id: str | None = None,
+        cursor: str | None = None,
         after: int | None = None,
         start_date: str | None = None,
         end_date: str | None = None,
@@ -136,6 +143,7 @@ class AsyncActivityResource(AsyncBaseResource):
 
         params = build_params(
             channel_id=channel_id,
+            cursor=cursor,
             after=after,
             start_date=start_date,
             end_date=end_date,

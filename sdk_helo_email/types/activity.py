@@ -22,6 +22,7 @@ class ActivityMailAddress(HeloModel):
 
 
 class ActivityEvent(HeloModel):
+    event_id: str
     message_id: str
     channel_id: str
     mail_type: MailType
@@ -36,6 +37,7 @@ class ActivityEvent(HeloModel):
 
 
 class PaginatedEventsResponse(HeloModel):
+    cursor: str | None = None
     after: int | None = None
     total_count: float
     results: list[ActivityEvent]
@@ -65,6 +67,7 @@ class Message(HeloModel):
 
 
 class PaginatedMessagesResponse(HeloModel):
+    cursor: str | None = None
     after: int | None = None
     total_count: float
     results: list[Message]
@@ -82,6 +85,7 @@ class MessageDetailsResponseTracking(HeloModel):
 
 
 class MessageDetailsResponseEvent(HeloModel):
+    event_id: str
     event_type: EventType
     timestamp: datetime
     recipients: list[str]
