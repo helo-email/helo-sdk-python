@@ -36,6 +36,7 @@ def test_create(
         name="test-name",
         delivery_type=helo.DeliveryType.LIVE,
         tracking={"links": True, "opens": True},
+        unsubscribe_mode=helo.UnsubscribeMode.HELO,
     )
 
     request = httpx_mock.get_request()
@@ -46,6 +47,7 @@ def test_create(
         "name": "test-name",
         "deliveryType": helo.DeliveryType.LIVE,
         "tracking": {"links": True, "opens": True},
+        "unsubscribeMode": helo.UnsubscribeMode.HELO,
     }
 
 
@@ -80,6 +82,7 @@ def test_update(
         name="test-name",
         delivery_type=helo.DeliveryType.LIVE,
         tracking={"links": True, "opens": True},
+        unsubscribe_mode=helo.UnsubscribeMode.HELO,
     )
 
     request = httpx_mock.get_request()
@@ -90,6 +93,7 @@ def test_update(
         "name": "test-name",
         "deliveryType": helo.DeliveryType.LIVE,
         "tracking": {"links": True, "opens": True},
+        "unsubscribeMode": helo.UnsubscribeMode.HELO,
     }
 
 

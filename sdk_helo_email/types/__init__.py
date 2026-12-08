@@ -74,6 +74,7 @@ from .shared import (
     MailType,
     MessageStatus,
     SuppressionReason,
+    UnsubscribeMode,
     ValidationError,
     WebhookEvent,
 )
@@ -243,6 +244,7 @@ __all__ = [
     "SuppressionResult",
     "TemplateResponse",
     "TemplateSummaryResponse",
+    "UnsubscribeMode",
     "UnsubscribedDetails",
     "UpdateChannelRequest",
     "UpdateChannelTracking",

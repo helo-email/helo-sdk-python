@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from .shared import DeliveryType, HeloModel
+from .shared import DeliveryType, HeloModel, UnsubscribeMode
 
 
 class ChannelTracking(HeloModel):
@@ -17,6 +17,7 @@ class ChannelDetailsResponse(HeloModel):
     created_at: datetime | None = None
     updated_at: datetime | None = None
     tracking: ChannelTracking | None = None
+    unsubscribe_mode: UnsubscribeMode | None = None
 
 
 class ChannelBasicResponse(HeloModel):
@@ -35,6 +36,7 @@ class CreateChannelRequest(HeloModel):
     name: str
     delivery_type: DeliveryType
     tracking: CreateChannelTracking | None = None
+    unsubscribe_mode: UnsubscribeMode | None = None
 
 
 class PaginationResultOfChannelBasicResponse(HeloModel):
@@ -51,3 +53,4 @@ class UpdateChannelRequest(HeloModel):
     name: str | None = None
     delivery_type: DeliveryType | None = None
     tracking: UpdateChannelTracking | None = None
+    unsubscribe_mode: UnsubscribeMode | None = None

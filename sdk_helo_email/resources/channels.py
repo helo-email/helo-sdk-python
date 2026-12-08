@@ -5,7 +5,7 @@ from collections.abc import Sequence
 from .._utils import build_body, build_params, path_param
 from ..types.channels import ChannelDetailsResponse, PaginationResultOfChannelBasicResponse
 from ..types.params import CreateChannelTrackingParam, UpdateChannelTrackingParam
-from ..types.shared import DeliveryType
+from ..types.shared import DeliveryType, UnsubscribeMode
 from ._base import AsyncBaseResource, BaseResource
 
 
@@ -37,6 +37,7 @@ class ChannelsResource(BaseResource):
         name: str,
         delivery_type: DeliveryType,
         tracking: CreateChannelTrackingParam | None = None,
+        unsubscribe_mode: UnsubscribeMode | None = None,
     ) -> ChannelDetailsResponse:
         """Create a channel"""
 
@@ -44,6 +45,7 @@ class ChannelsResource(BaseResource):
             name=name,
             delivery_type=delivery_type.value,
             tracking=tracking,
+            unsubscribe_mode=unsubscribe_mode.value if unsubscribe_mode else None,
         )
         data = self._http.post("/channels", json=body)
         return ChannelDetailsResponse.model_validate(data)
@@ -61,6 +63,7 @@ class ChannelsResource(BaseResource):
         name: str | None = None,
         delivery_type: DeliveryType | None = None,
         tracking: UpdateChannelTrackingParam | None = None,
+        unsubscribe_mode: UnsubscribeMode | None = None,
     ) -> ChannelDetailsResponse:
         """Update a channel"""
 
@@ -68,6 +71,7 @@ class ChannelsResource(BaseResource):
             name=name,
             delivery_type=delivery_type.value if delivery_type else None,
             tracking=tracking,
+            unsubscribe_mode=unsubscribe_mode.value if unsubscribe_mode else None,
         )
         data = self._http.patch(f"/channels/{path_param(id)}", json=body)
         return ChannelDetailsResponse.model_validate(data)
@@ -106,6 +110,7 @@ class AsyncChannelsResource(AsyncBaseResource):
         name: str,
         delivery_type: DeliveryType,
         tracking: CreateChannelTrackingParam | None = None,
+        unsubscribe_mode: UnsubscribeMode | None = None,
     ) -> ChannelDetailsResponse:
         """Create a channel"""
 
@@ -113,6 +118,7 @@ class AsyncChannelsResource(AsyncBaseResource):
             name=name,
             delivery_type=delivery_type.value,
             tracking=tracking,
+            unsubscribe_mode=unsubscribe_mode.value if unsubscribe_mode else None,
         )
         data = await self._http.post("/channels", json=body)
         return ChannelDetailsResponse.model_validate(data)
@@ -130,6 +136,7 @@ class AsyncChannelsResource(AsyncBaseResource):
         name: str | None = None,
         delivery_type: DeliveryType | None = None,
         tracking: UpdateChannelTrackingParam | None = None,
+        unsubscribe_mode: UnsubscribeMode | None = None,
     ) -> ChannelDetailsResponse:
         """Update a channel"""
 
@@ -137,6 +144,7 @@ class AsyncChannelsResource(AsyncBaseResource):
             name=name,
             delivery_type=delivery_type.value if delivery_type else None,
             tracking=tracking,
+            unsubscribe_mode=unsubscribe_mode.value if unsubscribe_mode else None,
         )
         data = await self._http.patch(f"/channels/{path_param(id)}", json=body)
         return ChannelDetailsResponse.model_validate(data)

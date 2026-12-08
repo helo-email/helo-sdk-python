@@ -4,7 +4,7 @@ Track and retrieve message activity, including messages, delivery and engagement
 
 | Method | HTTP request | Description |
 | ------ | ------------ | ----------- |
-| [**activity.list_events**](#list_events) | **GET** /activity/events | List activity events |
+| [**activity.list_events**](#list_events) | **GET** /activity/events | List events |
 | [**activity.list_messages**](#list_messages) | **GET** /activity/messages | List messages |
 | [**activity.retrieve_message**](#retrieve_message) | **GET** /activity/messages/{id} | Retrieve message details |
 

@@ -39,6 +39,7 @@ channel_details = client.channels.create(
     name="test-name",
     delivery_type=helo.DeliveryType.LIVE,
     tracking={"links": True, "opens": True},
+    unsubscribe_mode=helo.UnsubscribeMode.HELO,
 )
 ```
 
@@ -72,6 +73,7 @@ channel_details = client.channels.update(
     name="test-name",
     delivery_type=helo.DeliveryType.LIVE,
     tracking={"links": True, "opens": True},
+    unsubscribe_mode=helo.UnsubscribeMode.HELO,
 )
 ```
 

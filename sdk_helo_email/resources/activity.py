@@ -29,7 +29,7 @@ class ActivityResource(BaseResource):
         mail_type: MailType | None = None,
         event_types: Sequence[EventType] | None = None,
     ) -> PaginatedEventsResponse:
-        """List activity events"""
+        """List events"""
 
         params = build_params(
             channel_id=channel_id,
@@ -105,7 +105,7 @@ class AsyncActivityResource(AsyncBaseResource):
         mail_type: MailType | None = None,
         event_types: Sequence[EventType] | None = None,
     ) -> PaginatedEventsResponse:
-        """List activity events"""
+        """List events"""
 
         params = build_params(
             channel_id=channel_id,
