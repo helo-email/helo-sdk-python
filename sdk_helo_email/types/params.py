@@ -16,7 +16,7 @@ from typing import Any, NotRequired
 
 from typing_extensions import TypedDict
 
-from .shared import AttachmentDisposition
+from .shared import AttachmentDisposition, TemplateMode
 
 
 class CreateChannelTrackingParam(TypedDict, total=False):
@@ -41,6 +41,7 @@ class SendMessageRequestTemplateParam(TypedDict, total=False):
     text: str
     inlineStyles: bool
     data: dict[str, Any]
+    mode: TemplateMode
 
 
 class SendMessageRequestTrackingParam(TypedDict, total=False):
@@ -86,6 +87,7 @@ class SendBroadcastRequestTemplateParam(TypedDict, total=False):
     text: str
     inlineStyles: bool
     data: dict[str, Any]
+    mode: TemplateMode
 
 
 class SendBroadcastRequestTrackingParam(TypedDict, total=False):

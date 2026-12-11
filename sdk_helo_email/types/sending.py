@@ -9,6 +9,7 @@ from .shared import (
     BatchValidationMode,
     HeloModel,
     MailAddress,
+    TemplateMode,
     ValidationError,
 )
 
@@ -32,6 +33,7 @@ class SendBroadcastRequestTemplate(HeloModel):
     text: str | None = None
     inline_styles: bool | None = None
     data: dict[str, Any] | None = None
+    mode: TemplateMode | None = None
 
 
 class SendBroadcastRequestTracking(HeloModel):
@@ -79,6 +81,7 @@ class SendMessageRequestTemplate(HeloModel):
     text: str | None = None
     inline_styles: bool | None = None
     data: dict[str, Any] | None = None
+    mode: TemplateMode | None = None
 
 
 class SendMessageRequestTracking(HeloModel):

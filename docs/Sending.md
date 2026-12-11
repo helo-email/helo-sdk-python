@@ -91,6 +91,7 @@ send_broadcast = client.sending.send_broadcast(
         "html": "<html><body><h1>Hi {{name}}.</h1><p>This is a broadcast, delivered with <3 by Helo.</p></body></html>",
         "text": "Hi {{name}}. This is a broadcast, delivered with <3 by Helo.",
         "inlineStyles": True,
+        "mode": helo.TemplateMode.LIQUID,
     },
     messages=[
         {

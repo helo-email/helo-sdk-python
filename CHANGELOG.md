@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.2.0
+
+- Added `mode` to a message's or broadcast's `template`, taking a `TemplateMode`: `LIQUID` (the
+  default) renders full Liquid, `SIMPLE` only replaces `{{ key }}` with values from `data`, and
+  `NONE` sends the content as written.
+
 ## 2.1.0
 
 - Added `unsubscribeMode` to channels.
